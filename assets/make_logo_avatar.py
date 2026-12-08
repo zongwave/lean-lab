@@ -25,7 +25,7 @@ WH, WW = 100.0, 129.0
 LWP = 9.0 * 72 / 200
 PEN = 4.5
 
-X0, Y0 = 144.0, 206.0        # 脚底左端；内容 y 106..406
+X0, Y0 = 144.0, 190.0        # 脚底左端；内容 y 122..390（近方形构图）
 
 # L：竖笔右倾 + 底脚
 ax.add_patch(Polygon([(X0, Y0), (X0 + SW, Y0),
@@ -50,13 +50,13 @@ line([(x + 76*u, yt), (x + 76*u, yb - PEN)])
 line([(x + 76*u, yt), (x + 114*u, yb - PEN)])
 line([(x + 114*u, yb - PEN), (x + 114*u, yt)])
 
-# ab：挂在脚下方，脚底居中；b 升部竖笔顶到脚底（悬吊）
+# ab：紧贴脚下（碗顶距脚底 8 单位），b 升部竖笔扎入脚体 28 单位（整体收方）
 xa = X0 + 26.0
-cy = Y0 - 70.0
+cy = Y0 - 38.0
 kw2 = dict(fill=False, ec=GOLD, lw=LWP)
 ax.add_patch(Circle((xa + 29, cy), 30, **kw2))
 ax.plot([xa + 59, xa + 59], [cy - 30, cy + 30], color=GOLD, lw=LWP)
-ax.plot([xa + 87, xa + 87], [cy - 30, Y0], color=GOLD, lw=LWP)
+ax.plot([xa + 87, xa + 87], [cy - 30, Y0 + 28], color=GOLD, lw=LWP)
 ax.add_patch(Circle((xa + 117, cy), 30, **kw2))
 
 fig.savefig("logo_avatar.png", transparent=True)
