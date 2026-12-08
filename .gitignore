@@ -1,0 +1,11 @@
+# lake 构建产物（可再生，不入库）
+.lake/
+# GRH 上游 checkout 与本地大数据（见 grh/README.md，不入库）
+grh/grh-lean/
+grh/exports/
+grh/grh-lean.tar.gz
+# 日志
+*.log
+# 工作区运维文档
+HANDOFF.md
+__pycache__/
