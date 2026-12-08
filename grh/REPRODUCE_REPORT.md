@@ -19,7 +19,15 @@
 
 ## 环境事实
 - github 直连不可达，git/lake 经 gh-proxy.com insteadOf 通道；mathlib olean 缓存经 cache get 自带解析通道全量命中（9,031 文件，~500MB）。
-- 未执行项（可选）：con-leche/nanoda/Comparator 对导出 proof 的独立复核。
+- 独立复核见下节。
+
+## 独立复核（Comparator，2026-12-08）
+
+- 导出件：grh-compact 全 development 的 export（`exports/Main.ndjson`，9.8 GB），导出符号含五定理（riemannHypothesis 等）、三公理（propext / Quot.sound / Classical.choice）与 Nat 核心运算。
+- nanoda（Rust 独立实现的 Lean kernel）：接受该 solution。
+- Lean 官方 default kernel：接受该 solution。
+- 导出件中 `sorryAx` 出现 0 次。
+- 日志：`exports/comparator_run.log`。
 
 ## 状态声明（照录上游 README）
 该证明仅通过机器检查（Lean 类型检查 + 公理核查），尚未经人工通读。
