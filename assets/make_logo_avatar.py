@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """lean-lab 正方形头像 + README 紧凑头图。
 单个 L 承载全部字身：ƎAN 与主字标同法坐在 L 底脚上；ab 挂在脚下方，
-a 竖笔扎入深度=EAN 的 PEN，b 更深(28)成错落，ab 悬于脚下不落地。
+a 竖笔可见咬入≈脚面上 EAN 同深（2~2.5 单位），b 更深(28)成错落，ab 悬于脚下不落地。
 竖笔右倾（lean）。背景透明。
 产物：logo_avatar.png/svg（1024² 方版，仓库头像上传用，四周留白对称）；
       logo_header.png/svg（按内容裁切、dpi=400，README 头图用，无多余空白）。
@@ -54,7 +54,7 @@ def draw(ax):
     cy = Y0 - 38.0
     kw2 = dict(fill=False, ec=GOLD, lw=LWP)
     ax.add_patch(Circle((xa + 29, cy), 30, **kw2))
-    ax.plot([xa + 59, xa + 59], [cy - 30, Y0 + PEN], color=GOLD, lw=LWP)
+    ax.plot([xa + 59, xa + 59], [cy - 30, Y0], color=GOLD, lw=LWP)  # a 竖笔中心止于脚底面：可见咬入=半线宽≈脚面上 EAN 实测 2-2.5u
     ax.plot([xa + 87, xa + 87], [cy - 30, Y0 + 28], color=GOLD, lw=LWP)
     ax.add_patch(Circle((xa + 117, cy), 30, **kw2))
 
