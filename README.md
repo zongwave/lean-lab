@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="lean-lab logo"></p>
+<p align="center"><img src="assets/logo.svg?v=2" width="96" alt="lean-lab logo"></p>
 
 # lean-lab
 
