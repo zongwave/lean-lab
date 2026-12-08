@@ -18,7 +18,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 
 matplotlib.rcParams["svg.fonttype"] = "none"
 
-NAVY, TEAL, GOLD, BG = "#274690", "#2A9D8F", "#C09A3E", "#FAF9F6"
+NAVY, TEAL, GOLD, BG = "#2563EB", "#2A9D8F", "#C09A3E", "#FAF9F6"   # NAVY=科技蓝
 
 fig = plt.figure(figsize=(5.12, 2.80), dpi=200)   # 裁掉上下留白，仅保留内容 ±40 单位
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 512); ax.set_ylim(110, 390); ax.axis("off")
