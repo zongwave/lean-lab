@@ -1,17 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="0" y="0" width="512" height="512" rx="96" fill="#0D1117"/>
-  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#30363D" stroke-width="3"/>
-  <!-- 暗格：方格纸意象 -->
-  <g stroke="#161B22" stroke-width="2">
-    <line x1="64" y1="128" x2="448" y2="128"/><line x1="64" y1="256" x2="448" y2="256"/>
-    <line x1="64" y1="384" x2="448" y2="384"/><line x1="128" y1="64" x2="128" y2="448"/>
-    <line x1="256" y1="64" x2="256" y2="448"/><line x1="384" y1="64" x2="384" y2="448"/>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="368.64pt" height="368.64pt" viewBox="0 0 368.64 368.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T06:01:20.871938</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 368.64 
+L 368.64 368.64 
+L 368.64 0 
+L 0 0 
+z
+" style="fill: #faf9f6"/>
   </g>
-  <!-- λ：顺时针倾 12°，即 lean -->
-  <g transform="rotate(12 256 256)" stroke-linecap="round" fill="none">
-    <line x1="295" y1="188" x2="152" y2="426" stroke="#A5D6FF" stroke-width="56"/>
-    <line x1="258" y1="86" x2="382" y2="426" stroke="#58A6FF" stroke-width="56"/>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 14.4 326.88 
+L 162 326.88 
+L 169.525279 275.76 
+L 80.965279 275.76 
+L 115.2 43.2 
+L 56.16 43.2 
+z
+" clip-path="url(#pbac0b2b290)" style="fill: #67579d"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 213.12 326.88 
+L 349.92 326.88 
+L 357.445279 275.76 
+L 279.685279 275.76 
+L 313.92 43.2 
+L 254.88 43.2 
+z
+" clip-path="url(#pbac0b2b290)" style="fill: #a696cc"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 66px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c3a253" x="100.8" y="275.76" transform="rotate(-0 100.8 275.76)">Ǝ</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 66px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c3a253" x="141.12" y="275.76" transform="rotate(-0 141.12 275.76)">AN</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 70px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c3a253" x="308.16" y="275.76" transform="rotate(-0 308.16 275.76)">ab</text>
+   </g>
   </g>
-  <!-- QED -->
-  <rect x="388" y="372" width="42" height="42" fill="#F78166"/>
+ </g>
+ <defs>
+  <clipPath id="pbac0b2b290">
+   <rect x="0" y="0" width="368.64" height="368.64"/>
+  </clipPath>
+ </defs>
 </svg>

@@ -1,37 +1,45 @@
 #!/usr/bin/env python3
-"""lean-lab logo 生成器：倾斜 12° 的 λ（lean）+ QED 方块。
-产物：assets/logo.svg（源）、assets/logo.png（1024px，供 GitHub About 头像上传）。
+"""lean-lab logo：Ll Lab 双色字标（参考 llb.jpg，矢量化重绘）。
+两只斜体紫 L（大写+小写）作 LEAN / Lab 的首字母，金色字块补全词身，E 镜像。
+产物：assets/logo.svg（矢量源）、assets/logo.png（1024px，GitHub 头像用）。
 用法：python3 make_logo.py
 """
-import os, subprocess, sys
+import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+from matplotlib.transforms import Affine2D
 
-S = 512
-BG, GRID, LEG, ARM, QED, STROKE = "#0D1117", "#161B22", "#58A6FF", "#A5D6FF", "#F78166", "#30363D"
+matplotlib.rcParams["svg.fonttype"] = "none"
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}">
-  <rect x="0" y="0" width="{S}" height="{S}" rx="96" fill="{BG}"/>
-  <rect x="4" y="4" width="{S-8}" height="{S-8}" rx="92" fill="none" stroke="{STROKE}" stroke-width="3"/>
-  <!-- 暗格：方格纸意象 -->
-  <g stroke="{GRID}" stroke-width="2">
-    <line x1="64" y1="128" x2="448" y2="128"/><line x1="64" y1="256" x2="448" y2="256"/>
-    <line x1="64" y1="384" x2="448" y2="384"/><line x1="128" y1="64" x2="128" y2="448"/>
-    <line x1="256" y1="64" x2="256" y2="448"/><line x1="384" y1="64" x2="384" y2="448"/>
-  </g>
-  <!-- λ：顺时针倾 12°，即 lean -->
-  <g transform="rotate(12 256 256)" stroke-linecap="round" fill="none">
-    <line x1="295" y1="188" x2="152" y2="426" stroke="{ARM}" stroke-width="56"/>
-    <line x1="258" y1="86" x2="382" y2="426" stroke="{LEG}" stroke-width="56"/>
-  </g>
-  <!-- QED -->
-  <rect x="388" y="372" width="42" height="42" fill="{QED}"/>
-</svg>
-'''
-open("logo.svg", "w").write(svg)
+DARK, LIGHT, GOLD, BG = "#67579D", "#A696CC", "#C3A253", "#FAF9F6"
+FONT = "DejaVu Serif"
 
-try:
-    import cairosvg
-    cairosvg.svg2png(url="logo.svg", write_to="logo.png", output_width=1024, output_height=1024)
-except ImportError:
-    subprocess.run(["rsvg-convert", "-w", "1024", "-o", "logo.png", "logo.svg"], check=True)
+fig = plt.figure(figsize=(5.12, 5.12), dpi=200)
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 512); ax.set_ylim(0, 512); ax.axis("off")
+fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+
+def italic_L(x0, color, w_stem=82.0, w_foot=205.0, y0=58.0, y1=452.0, h_foot=71.0, shear=58.0):
+    """斜体 L：直立体剪切错切，顶部右倾。"""
+    local = [(0, y0), (w_foot, y0), (w_foot, y0 + h_foot),
+             (w_stem, y0 + h_foot), (w_stem, y1), (0, y1)]
+    pts = [(x0 + x + shear * (y - y0) / (y1 - y0), y) for x, y in local]
+    ax.add_patch(Polygon(pts, closed=True, facecolor=color, edgecolor="none"))
+
+italic_L(20, DARK)                        # 大写 L —— LEAN 的 L
+italic_L(296, LIGHT, w_foot=190)          # 小写 l —— Lab 的 l
+
+def gold(cx, s, size):
+    ax.text(cx, 129, s, fontsize=size, family=FONT, color=GOLD,
+            ha="center", va="baseline")
+
+# ƎAN（E 用原生镜像字符 U+018E）：坐在大 L 底脚上沿，紧贴竖笔右侧
+gold(140, "\u018E", 66)
+gold(196, "AN", 66)
+# ab：坐在小 l 底脚上沿，紧贴竖笔右侧
+gold(428, "ab", 70)
+
+fig.savefig("logo.png"); fig.savefig("logo.svg")
 print("logo.svg / logo.png written")

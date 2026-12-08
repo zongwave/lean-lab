@@ -9,3 +9,5 @@ grh/grh-lean.tar.gz
 # 工作区运维文档
 HANDOFF.md
 __pycache__/
+# 用户提供的参考图（版权未核实，不入库）
+llb.jpg
