@@ -1,0 +1,12 @@
+name = "Course101"
+srcDir = "."
+defaultTargets = ["Course101"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Course101"
+roots = ["Course101.L01_warmup", "Course101.L02_logic", "Course101.L03_induction", "Course101.Solutions", "Course101.PrintAxioms"]
