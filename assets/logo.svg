@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-08T06:04:17.914629</dc:date>
+    <dc:date>2026-12-08T06:21:28.930347</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -30,38 +30,44 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 14.4 326.88 
-L 162 326.88 
-L 169.525279 275.76 
-L 80.965279 275.76 
-L 115.2 43.2 
-L 56.16 43.2 
+    <path d="M 21.6 318.24 
+L 198 318.24 
+L 204.227027 272.16 
+L 73.907027 272.16 
+L 103.68 51.84 
+L 57.6 51.84 
 z
-" clip-path="url(#p8a00ec9f45)" style="fill: #274690"/>
+" clip-path="url(#pd9c76c7e9d)" style="fill: #274690"/>
    </g>
    <g id="patch_3">
-    <path d="M 213.12 326.88 
-L 349.92 326.88 
-L 357.445279 275.76 
-L 279.685279 275.76 
-L 313.92 43.2 
-L 254.88 43.2 
+    <path d="M 204.48 318.24 
+L 344.88 318.24 
+L 351.107027 272.16 
+L 256.787027 272.16 
+L 286.56 51.84 
+L 240.48 51.84 
 z
-" clip-path="url(#p8a00ec9f45)" style="fill: #2a9d8f"/>
+" clip-path="url(#pd9c76c7e9d)" style="fill: #2a9d8f"/>
    </g>
    <g id="text_1">
-    <text style="font-size: 60px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c09a3e" x="103.68" y="275.76" transform="rotate(-0 103.68 275.76)">Ǝ</text>
+    <text style="font-size: 46px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #c09a3e" x="87.12" y="272.16" transform="rotate(-0 87.12 272.16)">Ǝ</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 60px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c09a3e" x="146.88" y="275.76" transform="rotate(-0 146.88 275.76)">AN</text>
+    <text style="font-size: 46px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #c09a3e" x="125.73" y="272.16" transform="rotate(-0 125.73 272.16)">A</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 64px; font-family: 'DejaVu Serif'; text-anchor: middle; fill: #c09a3e" x="312.48" y="275.76" transform="rotate(-0 312.48 275.76)">ab</text>
+    <text style="font-size: 46px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #c09a3e" x="163.98" y="272.16" transform="rotate(-0 163.98 272.16)">N</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 48px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #c09a3e" x="267.84" y="272.16" transform="rotate(-0 267.84 272.16)">a</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 48px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #c09a3e" x="301.5" y="272.16" transform="rotate(-0 301.5 272.16)">b</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p8a00ec9f45">
+  <clipPath id="pd9c76c7e9d">
    <rect x="0" y="0" width="368.64" height="368.64"/>
   </clipPath>
  </defs>
