@@ -20,11 +20,11 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}">
   </g>
   <!-- λ：顺时针倾 12°，即 lean -->
   <g transform="rotate(12 256 256)" stroke-linecap="round" fill="none">
-    <line x1="168" y1="128" x2="250" y2="190" stroke="{ARM}" stroke-width="50"/>
-    <line x1="330" y1="96" x2="206" y2="404" stroke="{LEG}" stroke-width="56"/>
+    <line x1="295" y1="188" x2="152" y2="426" stroke="{ARM}" stroke-width="56"/>
+    <line x1="258" y1="86" x2="382" y2="426" stroke="{LEG}" stroke-width="56"/>
   </g>
   <!-- QED -->
-  <rect x="376" y="376" width="42" height="42" fill="{QED}"/>
+  <rect x="388" y="372" width="42" height="42" fill="{QED}"/>
 </svg>
 '''
 open("logo.svg", "w").write(svg)
