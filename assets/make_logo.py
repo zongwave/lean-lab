@@ -5,7 +5,7 @@
   Ǝ 有完整金色底横（坐在 L 脚面上）；Ǝ 右上角＝A 左腿上端共点；A 右腿上端＝N 左竖上端共点（A 两腿顶部无线相连）；
   A 为倒三角（双腿汇于下尖，带中横）。
   词身整条为连续单线。第二单元同款：l + ab。
-配色语义：墨蓝=数学，青=计算机，金=词身。
+配色语义：墨蓝=数学，青=计算机，金=词身。背景透明（深浅色页面通用）。
 产物：assets/logo.png（1024×560）、assets/logo.svg。上一代设计保留于 make_logo_prev.py。
 用法：python3 make_logo.py
 """
@@ -22,7 +22,7 @@ NAVY, TEAL, GOLD, BG = "#274690", "#2A9D8F", "#C09A3E", "#FAF9F6"
 
 fig = plt.figure(figsize=(5.12, 2.80), dpi=200)   # 裁掉上下留白，仅保留内容 ±40 单位
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 512); ax.set_ylim(110, 390); ax.axis("off")
-fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+fig.patch.set_facecolor("none"); ax.set_facecolor("none")   # 背景透明
 
 H, SW = 200.0, 56.0          # L：竖笔高 = 底脚宽；粗笔画宽
 LEAN = 28.0                   # 竖笔顶部右移量（右倾 ≈8°）
@@ -73,5 +73,5 @@ words_EAN(XN + OFF, Y0 + SW)
 lean_L(XT, Y0, TEAL)
 words_ab(XT + OFF, Y0 + SW)
 
-fig.savefig("logo.png"); fig.savefig("logo.svg")
+fig.savefig("logo.png", transparent=True); fig.savefig("logo.svg", transparent=True)
 print("logo.svg / logo.png written")
