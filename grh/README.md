@@ -9,7 +9,7 @@
 git clone https://github.com/lsernau/grh-lean.git
 cd grh-lean && git checkout 72fead10 && cd ..
 
-# 2. 一键构建（cache get → lake build → PrintAxioms）
+# 2. 构建（cache get → lake build → PrintAxioms）
 ./run_build.sh        # 或 build_compact.sh；需 ulimit -s unlimited（脚本已内置）
 ```
 
