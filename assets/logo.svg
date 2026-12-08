@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#0D1117"/>
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#30363D" stroke-width="3"/>
+  <!-- 暗格：方格纸意象 -->
+  <g stroke="#161B22" stroke-width="2">
+    <line x1="64" y1="128" x2="448" y2="128"/><line x1="64" y1="256" x2="448" y2="256"/>
+    <line x1="64" y1="384" x2="448" y2="384"/><line x1="128" y1="64" x2="128" y2="448"/>
+    <line x1="256" y1="64" x2="256" y2="448"/><line x1="384" y1="64" x2="384" y2="448"/>
+  </g>
+  <!-- λ：顺时针倾 12°，即 lean -->
+  <g transform="rotate(12 256 256)" stroke-linecap="round" fill="none">
+    <line x1="168" y1="128" x2="250" y2="190" stroke="#A5D6FF" stroke-width="50"/>
+    <line x1="330" y1="96" x2="206" y2="404" stroke="#58A6FF" stroke-width="56"/>
+  </g>
+  <!-- QED -->
+  <rect x="376" y="376" width="42" height="42" fill="#F78166"/>
+</svg>

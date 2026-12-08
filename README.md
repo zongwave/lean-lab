@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" alt="lean-lab logo"></p>
+
 # lean-lab
 
 Lean 4 学习与实验工程集合。每个子目录是独立的 lake 工程或复现套件；统一工具链 **Lean v4.35.0** + **Mathlib rev 56a00585**。
