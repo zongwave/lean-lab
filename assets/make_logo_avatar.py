@@ -3,7 +3,7 @@
 单个 L 承载全部字身：ƎAN 坐在 L 底脚上；ab 挂在脚下方——
 a 竖笔可见咬入≈脚面上 EAN 同深，b 更深(28)成错落，ab 悬于脚下不落地。
 产物：logo_avatar.png/svg（1024² 方版，仓库头像上传用，四周留白对称）；
-      logo_header.png/svg（按内容裁切，dpi=400，README 头图用，无多余空白）。
+      readme_logo.png/svg（按内容裁切，dpi=400，README 头图用，无多余空白）。
 用法：python3 make_logo_avatar.py
 """
 import os
@@ -41,5 +41,5 @@ PX = PY = 14.0
 x0, x1 = X0 - PX, X0 + C.SW + C.LEAN + 10 + C.WW + PX
 y0, y1 = 122 - PY, 390 + PY
 fig = canvas((x0, x1), (y0, y1), (x1 - x0) / 100, (y1 - y0) / 100, 400)
-fig.savefig("logo_header.png", transparent=True); fig.savefig("logo_header.svg", transparent=True)
+fig.savefig("readme_logo.png", transparent=True); fig.savefig("readme_logo.svg", transparent=True)
 print("avatar + header written")

@@ -20,6 +20,6 @@
 | --- | --- | --- |
 | logo.png/svg | 横幅字标（文档/幻灯） | 1024×560，透明底 |
 | logo_avatar.png/svg | 仓库头像上传 | 1024²，留白对称 |
-| logo_header.png/svg | README 头图 | 按内容裁切，dpi 400 |
+| readme_logo.png/svg | README 头图 | 按内容裁切，dpi 400 |
 
 墨蓝可用环境变量 LOGO_L_COLOR 覆盖；改字形只改 logo_core.py。
