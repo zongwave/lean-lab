@@ -13,7 +13,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 
 matplotlib.rcParams["svg.fonttype"] = "none"
 
-NAVY = os.environ.get("LOGO_L_COLOR", "#2563EB")   # 科技蓝；可用环境变量覆盖
+NAVY = os.environ.get("LOGO_L_COLOR", "#1E40AF")   # 深蓝；可用环境变量覆盖
 GOLD = "#C09A3E"
 
 fig = plt.figure(figsize=(5.12, 5.12), dpi=200)
