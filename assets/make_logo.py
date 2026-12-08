@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""lean-lab logo：LEAN / Lab 单行字标（参考 llb.jpg 结构：金色字块坐于加长的 L 底脚上）。
-字距按 DejaVu Serif 实测字宽逐字排布；E 用镜像字符 U+018E。
+"""lean-lab logo：LEAN / Lab 单行双单元字标。
+行结构（取 lean-lang.org 官方 wordmark 连体骨架）：
+  L 竖笔向右倾斜（lean 的字面义），底脚水平，竖笔高 = 底脚宽；
+  Ǝ 有完整金色底横（坐在 L 脚面上）；Ǝ 右上角＝A 左腿上端共点；A 右腿上端＝N 左竖上端共点（A 两腿顶部无线相连）；
+  A 为倒三角（双腿汇于下尖，带中横）。
+  词身整条为连续单线。第二单元同款：l + ab。
 配色语义：墨蓝=数学，青=计算机，金=词身。
-产物：assets/logo.svg（矢量源）、assets/logo.png（1024px，GitHub 头像用）。
+产物：assets/logo.png（1024×560）、assets/logo.svg。上一代设计保留于 make_logo_prev.py。
 用法：python3 make_logo.py
 """
 import os
@@ -10,46 +14,64 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon
+from matplotlib.patches import Rectangle, Circle, Polygon
 
 matplotlib.rcParams["svg.fonttype"] = "none"
 
-DARK, LIGHT, GOLD, BG = "#274690", "#2A9D8F", "#C09A3E", "#FAF9F6"
-FONT = "DejaVu Serif"
+NAVY, TEAL, GOLD, BG = "#274690", "#2A9D8F", "#C09A3E", "#FAF9F6"
 
-fig = plt.figure(figsize=(5.12, 5.12), dpi=200)
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 512); ax.set_ylim(0, 512); ax.axis("off")
+fig = plt.figure(figsize=(5.12, 2.80), dpi=200)   # 裁掉上下留白，仅保留内容 ±40 单位
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 512); ax.set_ylim(110, 390); ax.axis("off")
 fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-PX = 0.5  # 画布 200dpi：显示像素 → 数据单位（512 单位 = 1024px）
-REN = fig.canvas.get_renderer()
 
-def italic_L(x0, color, w_stem=64.0, w_foot=195.0, y0=70.0, y1=440.0, h_foot=64.0, shear=50.0):
-    """斜体 L：底脚加长作托架，金色字块落于脚面（脚上沿 = 基线）。"""
-    local = [(0, y0), (w_foot, y0), (w_foot, y0 + h_foot),
-             (w_stem, y0 + h_foot), (w_stem, y1), (0, y1)]
-    pts = [(x0 + x + shear * (y - y0) / (y1 - y0), y) for x, y in local]
-    ax.add_patch(Polygon(pts, closed=True, facecolor=color, edgecolor="none"))
+H, SW = 200.0, 56.0          # L：竖笔高 = 底脚宽；粗笔画宽
+LEAN = 28.0                   # 竖笔顶部右移量（右倾 ≈8°）
+WH, WW = 100.0, 129.0         # 连体词身：高 / 宽
+LWP = 9.0 * 72 / 200         # 词身单线 9 数据单位 → pt（200dpi）
 
-def place(s, x, y, size, tracking):
-    """从左侧 x 起逐字排布，字距 = tracking（数据单位）；返回结束 x。"""
-    pen = x
-    for ch in s:
-        t = ax.text(pen, y, ch, fontsize=size, family=FONT, color=GOLD,
-                    ha="left", va="baseline")
-        w = t.get_window_extent(renderer=REN).width * PX
-        pen += w + tracking
-    return pen - tracking
+def lean_L(x0, y0, color):
+    # 竖笔：底边在脚左端，顶边右移 LEAN（平行四边形，向右倾斜）
+    ax.add_patch(Polygon([(x0, y0), (x0 + SW, y0),
+                          (x0 + SW + LEAN, y0 + H), (x0 + LEAN, y0 + H)],
+                         fc=color, ec="none"))
+    ax.add_patch(Rectangle((x0, y0), H, SW, fc=color, ec="none"))  # 底脚
 
-BASE = y0_f = 134.0  # 基线 = 底脚上沿（y0 70 + h_foot 64）
+def words_EAN(x, yb):
+    """连体 ƎAN：基准点 (x, yb)=Ǝ 左下角（坐在 L 脚面上）。"""
+    yt = yb + WH
+    kw = dict(color=GOLD, lw=LWP, solid_capstyle="butt")
+    line = lambda pts: ax.plot(*zip(*pts), **kw)
+    u = WW / 114.0                                     # 词身比例尺
+    PEN = 4.5   # 金线底端侵入 L 底脚深度（=半个线宽，与 Ǝ 底横一致）
+    line([(x, yt), (x + 38*u, yt)])                    # Ǝ 顶横（兼 A 顶轨起点）
+    line([(x + 38*u, yt), (x + 38*u, yb)])             # Ǝ 竖（镜像：竖在右）
+    line([(x + 6*u, yb + WH/2), (x + 38*u, yb + WH/2)])# Ǝ 中横
+    line([(x, yb), (x + 38*u, yb)])                    # Ǝ 金色底横
+    # A 顶轨删除：两腿上端不得有线相连。连接改在角点：
+    # 左腿上端=Ǝ 右上角共点，右腿上端=N 左竖上端共点。
+    line([(x + 38*u, yt), (x + 57*u, yb - PEN)])        # A 左腿 → 下尖（侵入脚面）
+    line([(x + 76*u, yt), (x + 57*u, yb - PEN)])        # A 右腿（共尖侵入脚面）
+    line([(x + 46*u, yb + WH*.52), (x + 68*u, yb + WH*.52)])  # A 中横
+    line([(x + 76*u, yt), (x + 76*u, yb - PEN)])        # N 左竖（A 顶点共点，底端侵入脚面）
+    line([(x + 76*u, yt), (x + 114*u, yb - PEN)])       # N 斜笔
+    line([(x + 114*u, yb - PEN), (x + 114*u, yt)])      # N 右竖（底端同深）
 
-# 行：L + ƎAN（墨蓝，数学）
-italic_L(30, DARK, w_foot=245)
-e = place("\u018E", 121, BASE, 46, 7)
-place("AN", e + 7, BASE, 46, 7)
+def words_ab(x, yb):
+    """连体 ab：a 圆碗+右竖，b 左竖+圆碗，碗与竖相切共线。"""
+    kw = dict(fill=False, ec=GOLD, lw=LWP)
+    ax.add_patch(Circle((x + 29, yb + 30), 30, **kw))              # a 碗
+    ax.plot([x + 59, x + 59], [yb, yb + 60], color=GOLD, lw=LWP)   # a 竖
+    ax.plot([x + 87, x + 87], [yb, yb + WH], color=GOLD, lw=LWP)   # b 竖（升部）
+    ax.add_patch(Circle((x + 117, yb + 30), 30, **kw))             # b 碗
 
-# 行：l + ab（青，计算机）
-italic_L(284, LIGHT)
-place("ab", 372, BASE, 48, 7)
+# 单行双单元：L+ƎAN（墨蓝） / l+ab（青）；词身整体右移避开右倾竖笔的扫描带
+Y0 = 150.0          # 脚底
+XN, XT = 20.0, 260.0
+OFF = SW + LEAN + 10
+lean_L(XN, Y0, NAVY)
+words_EAN(XN + OFF, Y0 + SW)
+lean_L(XT, Y0, TEAL)
+words_ab(XT + OFF, Y0 + SW)
 
 fig.savefig("logo.png"); fig.savefig("logo.svg")
 print("logo.svg / logo.png written")
